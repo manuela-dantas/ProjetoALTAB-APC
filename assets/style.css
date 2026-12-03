@@ -1,0 +1,46 @@
+/* Fundo da área principal */
+.stApp {
+    background-color: #263F29;
+}
+
+/* Barra lateral verde */
+[data-testid="stSidebar"] {
+    background-color: #4A7F4C;
+}
+[data-testid="stSidebar"] * {
+    color: #FFFFFF;
+}
+
+/* Botões da barra lateral */
+[data-testid="stSidebar"] button {
+    background-color: transparent;
+    border: 1px solid #FFFFFF;
+    border-radius: 999px;
+    color: #FFFFFF;
+}
+[data-testid="stSidebar"] button:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Campo de digitação */
+[data-testid="stChatInput"] {
+    background-color: #2A4A2E;
+    border-radius: 12px;
+}
+[data-testid="stChatInput"] textarea {
+    background-color: transparent;
+    color: #FFFFFF;
+}
+
+/* Títulos */
+h1, h2, h3 {
+    color: #FFFFFF;
+}
+
+/* Balões de mensagem */
+[data-testid="stChatMessage"] {
+    background-color: #2F4F33;
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 8px;
+}
