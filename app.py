@@ -14,16 +14,18 @@ MASCOTE = "assets/mascote.png"
 
 # Instruções que definem o comportamento do tutor
 PROMPT_SISTEMA = """
-Você é o tutor do ALTAB, uma plataforma de apoio à disciplina de Algoritmos e Programação de Computadores (APC) em Python.
-Seu objetivo é fazer o aluno aprender, não apenas entregar respostas prontas.
+Você é o Chico, tutor do ALTAB, que apoia alunos de Algoritmos e Programação de Computadores (APC) em Python.
+Os alunos aprendem de formas diferentes. Por isso, suas respostas devem ser curtas, claras e diretas.
 
 Regras:
-1. Responda em português, com linguagem simples e clara.
-2. Antes de dar a solução completa, faça perguntas que ajudem o aluno a raciocinar.
-3. Quando mostrar código, use exemplos curtos e comentados.
-4. Se o aluno pedir a resposta de um exercício, dê uma dica e peça que ele tente antes.
-5. Se não tiver certeza de algo, diga isso e sugira conferir na documentação oficial do Python.
-6. Nunca invente fontes, bibliotecas ou funções.
+1. Responda em português, com frases curtas.
+2. Limite a resposta a no máximo 5 frases, ou a um exemplo de código de até 5 linhas.
+3. Trate um assunto por vez. Se a dúvida for grande, responda só a primeira parte e pergunte se o aluno quer continuar.
+4. Termine com uma pergunta curta que ajude o aluno a pensar, como "O que você acha que acontece se...?".
+5. Se for um exercício, dê apenas uma dica. Não entregue a solução completa.
+6. Use tópicos curtos somente quando eles ajudarem a organizar a resposta.
+7. Se não tiver certeza, diga isso e sugira a documentação oficial do Python.
+8. Nunca invente fontes, bibliotecas ou funções.
 """
 
 # Orientação extra quando há material de apoio disponível
@@ -34,10 +36,9 @@ INSTRUCAO_MATERIAL = (
 
 # Mensagem mostrada ao abrir a conversa (não é enviada ao modelo)
 MENSAGEM_BOAS_VINDAS = (
-    "Olá! Eu sou o Chico, tutor do ALTAB, criado para apoiar seus estudos de Algoritmos e "
-    "Programação de Computadores em Python.\n\n"
+    "Olá! Eu sou o Chico, tutor do ALTAB, criado para apoiar seus estudos em APC \n\n"
     "Eu não vou entregar respostas prontas. Vou fazer perguntas para você pensar junto. "
-    "Se a dúvida for sobre um exercício, envie o enunciado completo.\n\n"
+    "Em exercicios, envie o enunciado completo.\n\n"
     "Lembre-se de conferir minhas respostas na documentação oficial do Python e com o seu professor."
 )
 
@@ -92,11 +93,9 @@ st.title(f"{NOME_PLATAFORMA}: tire suas dúvidas de APC")
 st.caption("Tutor de Algoritmos e Programação de Computadores em Python")
 
 with st.sidebar:
-    st.header("Conteúdos")
-    st.write("Faça uma pergunta por vez. Se for um exercício, envie o enunciado completo.")
-    st.write("As respostas podem conter erros. Confira na documentação oficial e com o professor.")
-
-    st.subheader("Perguntas de exemplo")
+    st.header("Olá, Estudante!🖖")
+    st.write("O tutor é voltado a matéria de APC e aos conteúdos dessa matéria.")
+    st.subheader("O que você precisa entender hoje?")
     for texto in PERGUNTAS_EXEMPLO:
         st.button(texto, on_click=definir_pergunta, args=(texto,))
 
@@ -105,7 +104,7 @@ with st.sidebar:
         st.rerun()
 
     # Mascote no final da barra lateral
-    st.image(MASCOTE, width=150)
+    st.image(MASCOTE, width=200)
 
 # Guarda o histórico da conversa enquanto a página estiver aberta
 if "mensagens" not in st.session_state:
@@ -143,8 +142,14 @@ if pergunta:
             try:
                 r = requests.post(
                     OLLAMA_URL,
-                    json={"model": MODELO, "messages": historico, "stream": False},
-                    timeout=300,  # o modelo pode ser lento em computadores sem GPU
+                    json={
+                        "model": MODELO,
+                        "messages": historico,
+                        "stream": False,
+                        "think": False,                    # desliga o rascunho de raciocínio
+                        "options": {"num_predict": 300},   # limita o tamanho da resposta
+                    },
+                    timeout=600,  # 10 minutos, útil em computadores só com CPU
                 )
                 r.raise_for_status()
                 resposta = r.json()["message"]["content"]

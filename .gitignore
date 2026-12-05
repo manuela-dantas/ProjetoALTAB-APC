@@ -14,3 +14,5 @@ __pycache__/
 
 # Qualquer ambiente virtual (.venv, .venv-1, etc.)
 .venv*/
+
+conteudo/doc_python_*.md
